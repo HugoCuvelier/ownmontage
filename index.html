@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwnMontage</title>
+<meta name="claude:search" content="Site vitrine du logiciel de montage vidéo OwnMontage pour Windows. On y découvre les fonctions (timeline, transitions, filtres, étalonnage, légendes automatiques, Studio Photo), les nouveautés de la V7, les raccourcis clavier et la page de téléchargement. Page sombre avec une maquette illustrée de l'interface, accents turquoise et rose, comme une landing page de logiciel créatif.">
+<meta name="description" content="OwnMontage : logiciel de montage vidéo gratuit pour PC, simple comme une appli mobile, puissant comme un logiciel pro. IA sur ton PC, sans internet.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0e11;--bg2:#141418;--line:#26262c;--ink:#e8e8ec;--muted:#a5a5ae;--teal:#3ad1e0;--pink:#e0508f;--violet:#7c6fb0;--clip:#2a3550;--txt:#5b3fb8;--aud:#1f6b4d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5.6vw,64px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700;letter-spacing:-.015em}
+h3{font-size:20px;font-weight:600;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#1f1f25;transition:transform .15s,background .15s}
+.btn:hover{background:#2a2a31;transform:translateY(-1px)}
+.btn.main{background:var(--teal);color:#06262a;border:0}
+.btn.main:hover{background:#5fe0ec}
+a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(14,14,17,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Outfit,sans-serif;text-decoration:none;flex:none}
+.logo svg{width:32px;height:32px}
+nav .links{display:flex;gap:22px;margin-left:auto;overflow-x:auto}
+nav .links a{color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap;padding-block:10px}
+nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:40px;padding:0 16px;flex:none}
+@media(max-width:820px){nav .links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:radial-gradient(70% 60% at 85% 10%,rgba(224,80,143,.22),transparent 70%),radial-gradient(60% 60% at 10% 30%,rgba(58,209,224,.18),transparent 70%),var(--bg);padding-bottom:0}
+.hero .wrap{display:grid;gap:44px}
+.hero .txt{display:grid;gap:22px;justify-items:start;max-width:780px}
+.tag{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(58,209,224,.12);color:var(--teal);font-size:14px;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.meta{color:var(--muted);font-size:14px}
+
+/* app mockup */
+.app{border-radius:16px 16px 0 0;border:1px solid #2e2e36;border-bottom:0;background:#141418;overflow:hidden;box-shadow:0 -10px 80px rgba(58,209,224,.12),0 30px 120px rgba(224,80,143,.18)}
+.app .bar{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.app .bar b{color:var(--ink);font-weight:600}
+.dot{width:11px;height:11px;border-radius:50%;background:#3a3a44}
+.pill{padding:3px 10px;border-radius:7px;background:#1f1f25;font-size:12px}
+.pill.on{background:var(--teal);color:#06262a;font-weight:600}
+.app .body{display:grid;grid-template-columns:200px minmax(0,1fr) 210px;height:clamp(220px,30vw,360px)}
+.side{border-right:1px solid var(--line);padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.side .t{grid-column:1/-1;display:flex;gap:6px;font-size:12px;color:var(--muted)}
+.thumb{aspect-ratio:16/10;border-radius:6px}
+.view{display:grid;place-items:center;background:#0b0b0e;padding:14px}
+.view svg{width:100%;height:100%;border-radius:6px}
+.insp{border-left:1px solid var(--line);padding:12px;display:grid;gap:12px;align-content:start;font-size:12px;color:var(--muted)}
+.slider{display:grid;gap:5px}
+.slider i{display:block;height:4px;border-radius:2px;background:#2a2a31;position:relative}
+.slider i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--teal);border-radius:2px}
+.tl{border-top:1px solid var(--line);background:#111114;padding:10px 12px 14px;display:grid;gap:6px;position:relative}
+.ruler{display:flex;justify-content:space-between;font-size:11px;color:#74747e;padding-left:64px}
+.track{display:flex;gap:3px;height:30px;align-items:stretch}
+.track span:first-child{flex:none;width:58px;font-size:11px;color:#74747e;align-self:center}
+.track .c{border-radius:5px;font-size:11px;color:#fff;padding:0 8px;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+.head{position:absolute;top:6px;bottom:8px;left:47%;width:2px;background:var(--pink)}
+.head::before{content:"";position:absolute;top:-2px;left:-5px;width:12px;height:12px;border-radius:3px;background:var(--pink)}
+@media(max-width:820px){.app .body{grid-template-columns:minmax(0,1fr)}.side,.insp{display:none}}
+
+/* stats */
+.stats{background:var(--bg2);border-block:1px solid var(--line);padding:36px max(5vw,16px)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px}
+.stat b{display:block;font:800 clamp(34px,4vw,48px)/1 Outfit,sans-serif;background:linear-gradient(120deg,var(--teal),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:15px}
+
+/* features */
+.sec-head{display:grid;gap:14px;margin-bottom:44px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:10px;align-content:start}
+.card p{color:var(--muted);font-size:15px}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(58,209,224,.12);color:var(--teal)}
+.ico.p{background:rgba(224,80,143,.14);color:var(--pink)}
+.ico svg{width:24px;height:24px}
+
+/* split blocks */
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,72px);align-items:center}
+.split .txt{display:grid;gap:18px}
+ul.check{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.check li{padding-left:30px;position:relative}
+ul.check li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%2306262a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.pink ul.check li::before{background-color:var(--pink)}
+.panel{border-radius:18px;border:1px solid var(--line);background:var(--bg2);overflow:hidden}
+.panel svg{display:block;width:100%;height:auto}
+
+/* AI band */
+.ai{background:linear-gradient(135deg,#0f2a2e,#1c1330 60%,#2a1222)}
+.ai .grid .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)}
+
+/* v7 */
+.v7{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.v7 .card h3{display:flex;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{padding:6px 12px;border-radius:999px;background:#1f1f25;border:1px solid var(--line);font-size:14px}
+
+/* shortcuts */
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.k{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:15px}
+kbd{font:600 13px Inter,sans-serif;padding:4px 8px;border-radius:6px;background:#26262c;border:1px solid #3a3a44;border-bottom-width:2px;white-space:nowrap}
+
+/* download */
+.dl{background:radial-gradient(60% 80% at 50% 0%,rgba(58,209,224,.18),transparent 70%),var(--bg2);border-top:1px solid var(--line)}
+.dl .box{display:grid;gap:28px;justify-items:center;text-align:center}
+.dl .box > svg{width:96px;height:96px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;width:100%;text-align:left;margin-top:12px}
+.step{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:20px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.step b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#06262a;font:700 18px Outfit,sans-serif}
+.step p{color:var(--muted);font-size:15px}
+.step strong{color:var(--ink);font-weight:600}
+.note{max-width:720px;padding:16px 20px;border-radius:12px;background:rgba(224,80,143,.1);border:1px solid rgba(224,80,143,.3);font-size:15px;text-align:left}
+.req{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:center;color:var(--muted);font-size:15px}
+
+footer{padding:32px max(5vw,16px);border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fb3c4"/><stop offset=".5" stop-color="#7a7aa8"/><stop offset="1" stop-color="#d24c8c"/></linearGradient>
+    <symbol id="logo" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#lg)"/><rect x="24" y="24" width="8" height="52" rx="3" fill="#fff"/><path d="M38 29 L73 50 L38 71 Z" fill="#fff"/></symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg><use href="#logo"/></svg>OwnMontage</a>
+    <div class="links">
+      <a href="#fonctions">Fonctions</a>
+      <a href="#photo">Studio Photo</a>
+      <a href="#ia">IA locale</a>
+      <a href="#v7">Nouveautés V7</a>
+      <a href="#raccourcis">Raccourcis</a>
+    </div>
+    <a class="btn main" href="#telecharger">Télécharger</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="txt">
+      <span class="tag">Nouveau · Version 7 disponible</span>
+      <h1>Le montage vidéo simple, avec la puissance d'un logiciel pro.</h1>
+      <p class="lead">OwnMontage, c'est un logiciel de montage pour PC aussi facile à prendre en main qu'une appli mobile : timeline aimantée, 75 transitions, légendes automatiques, étalonnage façon DaVinci et un Studio Photo intégré. Gratuit, et l'IA tourne sur ton PC.</p>
+      <div class="cta">
+        <a class="btn main" href="#telecharger">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10 4.5v7H3zM11 4.3 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>
+          Télécharger pour Windows
+        </a>
+        <a class="btn" href="#fonctions">Voir les fonctions</a>
+      </div>
+      <p class="meta">Version 0.8.0 · Windows 10 et 11 · Installateur classique, désinstallable à tout moment</p>
+    </div>
+
+    <div class="app" role="img" aria-label="Aperçu de l'interface d'OwnMontage : médias à gauche, aperçu vidéo au centre, réglages à droite et timeline en bas">
+      <div class="bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <b style="margin-left:8px">OwnMontage</b><span>· Vlog été 2026</span>
+        <span style="margin-left:auto" class="pill">Photo</span>
+        <span class="pill">Thème</span>
+        <span class="pill on">Exporter</span>
+      </div>
+      <div class="body">
+        <div class="side">
+          <div class="t"><span class="pill on">Médias</span><span class="pill">Texte</span><span class="pill">Filtres</span></div>
+          <div class="thumb" style="background:linear-gradient(160deg,#ffb36b,#e0508f)"></div>
+          <div class="thumb" style="background:linear-gradient(160deg,#3ad1e0,#1d4f7a)"></div>
+          <div class="thumb" style="background:linear-gradient(160deg,#7c6fb0,#22213a)"></div>
+          <div class="thumb" style="background:linear-gradient(160deg,#5fd39a,#1f6b4d)"></div>
+          <div class="thumb" style="background:linear-gradient(160deg,#ffd36b,#c86b3a)"></div>
+          <div class="thumb" style="background:linear-gradient(160deg,#9aa6c8,#2a3550)"></div>
+        </div>
+        <div class="view">
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a6b"/><stop offset=".55" stop-color="#e0508f"/><stop offset="1" stop-color="#5b3fb8"/></linearGradient>
+              <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a6e"/><stop offset="1" stop-color="#0f1a3a"/></linearGradient>
+            </defs>
+            <rect width="320" height="180" fill="url(#sky)"/>
+            <circle cx="210" cy="104" r="34" fill="#ffd08a"/>
+            <path d="M0 96 Q50 70 95 90 T190 86 T320 92 V180 H0Z" fill="#6a3a8e" opacity=".75"/>
+            <path d="M0 112 Q70 92 140 108 T320 104 V180 H0Z" fill="#45306e"/>
+            <rect y="118" width="320" height="62" fill="url(#sea)"/>
+            <path d="M176 126 h68 M188 136 h44 M198 146 h24" stroke="#ffd08a" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+            <path d="M52 150 l6 -40 l5 40" fill="#14102a"/>
+            <path d="M58 112 q-26 -6 -36 6 M58 112 q-18 -16 -36 -8 M58 112 q26 -10 38 2 M58 112 q14 -18 34 -12" stroke="#14102a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <rect x="80" y="18" width="160" height="26" rx="6" fill="rgba(0,0,0,.45)"/>
+            <text x="160" y="36" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="15" fill="#fff">CARNET DE VOYAGE</text>
+            <rect x="70" y="150" width="180" height="18" rx="4" fill="rgba(0,0,0,.55)"/>
+            <text x="160" y="163" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="10" fill="#fff">« Le coucher de soleil le plus fou »</text>
+            <rect x="0" y="0" width="320" height="10" fill="#000" opacity=".9"/><rect x="0" y="170" width="320" height="10" fill="#000" opacity=".9"/>
+          </svg>
+        </div>
+        <div class="insp">
+          <b style="color:var(--ink);font-size:13px">Clip vidéo · Ajuster</b>
+          <div class="slider">Luminosité<i style="--v:62%"></i></div>
+          <div class="slider">Contraste<i style="--v:48%"></i></div>
+          <div class="slider">Saturation<i style="--v:74%"></i></div>
+          <div class="slider">Température<i style="--v:66%"></i></div>
+          <div class="slider">Vitesse · 1,5×<i style="--v:38%"></i></div>
+        </div>
+      </div>
+      <div class="tl" aria-hidden="true">
+        <div class="ruler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span></div>
+        <div class="track"><span>Texte</span><div style="width:8%"></div><div class="c" style="width:30%;background:var(--txt)">CARNET DE VOYAGE</div><div style="width:6%"></div><div class="c" style="width:34%;background:#4a3596">Légendes auto</div></div>
+        <div class="track"><span>Principale</span><div class="c" style="width:22%;background:var(--clip)">plage.mp4</div><div class="c" style="width:28%;background:#35457a">coucher.mp4</div><div class="c" style="width:18%;background:var(--clip)">drone.mp4</div><div class="c" style="width:20%;background:#35457a">fin.mp4</div></div>
+        <div class="track"><span>Son</span><div class="c" style="width:88%;background:linear-gradient(90deg,var(--aud),#185a40)">
+          <svg viewBox="0 0 400 20" preserveAspectRatio="none" style="width:100%;height:18px"><path d="M0 10 L8 4 L16 15 L24 6 L32 13 L40 3 L48 16 L56 7 L64 12 L72 5 L80 15 L88 8 L96 12 L104 4 L112 16 L120 6 L128 13 L136 5 L144 14 L152 7 L160 12 L168 3 L176 16 L184 8 L192 11 L200 4 L208 15 L216 7 L224 13 L232 5 L240 14 L248 8 L256 12 L264 4 L272 16 L280 6 L288 13 L296 5 L304 15 L312 8 L320 11 L328 3 L336 16 L344 7 L352 12 L360 5 L368 14 L376 8 L384 12 L392 6 L400 10" stroke="rgba(255,255,255,.6)" fill="none"/></svg>
+        </div></div>
+        <div class="head"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stat"><b>75</b><span>transitions animées</span></div>
+    <div class="stat"><b>56</b><span>filtres en 8 catégories</span></div>
+    <div class="stat"><b>38</b><span>effets vidéo</span></div>
+    <div class="stat"><b>90</b><span>polices et 50 styles de texte</span></div>
+    <div class="stat"><b>4K</b><span>export jusqu'à 60 images/s</span></div>
+  </div>
+</section>
+
+<section class="band" id="fonctions">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Tout ce qu'il faut pour monter, sans se perdre dans les menus.</h2>
+      <p class="lead">Une interface claire : les médias à gauche, l'aperçu au centre, les réglages du clip sélectionné à droite et la timeline en bas.</p>
+    </div>
+    <div class="grid" id="feat"></div>
+  </div>
+</section>
+
+<section class="band" id="photo" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap split pink">
+    <div class="panel" aria-label="Illustration du Studio Photo : une miniature YouTube avec calques" role="img">
+      <svg viewBox="0 0 520 360">
+        <rect width="520" height="360" fill="#141418"/>
+        <rect x="0" y="0" width="44" height="360" fill="#1a1a20"/>
+        <g fill="#74747e"><rect x="12" y="20" width="20" height="20" rx="5" fill="#e0508f"/><rect x="12" y="56" width="20" height="20" rx="5"/><rect x="12" y="92" width="20" height="20" rx="5"/><rect x="12" y="128" width="20" height="20" rx="5"/><rect x="12" y="164" width="20" height="20" rx="5"/><rect x="12" y="200" width="20" height="20" rx="5"/></g>
+        <rect x="390" y="0" width="130" height="360" fill="#1a1a20"/>
+        <text x="404" y="28" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#e8e8ec">Calques</text>
+        <g font-family="Inter,sans-serif" font-size="12" fill="#a5a5ae">
+          <rect x="400" y="44" width="110" height="34" rx="7" fill="#2a1622" stroke="#e0508f"/><text x="438" y="65" fill="#fff">Titre</text><rect x="408" y="52" width="22" height="18" rx="3" fill="#ffd84a"/>
+          <rect x="400" y="86" width="110" height="34" rx="7" fill="#1f1f25"/><text x="438" y="107">Sujet (IA)</text><circle cx="419" cy="103" r="9" fill="#3ad1e0"/>
+          <rect x="400" y="128" width="110" height="34" rx="7" fill="#1f1f25"/><text x="438" y="149">Forme</text><path d="M410 154 l9 -16 l9 16z" fill="#7c6fb0"/>
+          <rect x="400" y="170" width="110" height="34" rx="7" fill="#1f1f25"/><text x="438" y="191">Fond</text><rect x="408" y="178" width="22" height="18" rx="3" fill="url(#bg2)"/>
+        </g>
+        <defs>
+          <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3ad1e0"/><stop offset="1" stop-color="#5b3fb8"/></linearGradient>
+          <clipPath id="cv"><rect x="66" y="70" width="304" height="171" rx="8"/></clipPath>
+        </defs>
+        <g clip-path="url(#cv)">
+          <rect x="66" y="70" width="304" height="171" fill="url(#bg2)"/>
+          <circle cx="300" cy="150" r="120" fill="#fff" opacity=".07"/>
+          <circle cx="290" cy="146" r="34" fill="#f2c7a5"/>
+          <path d="M256 140 q34 -50 70 0 q-6 -30 -36 -32 q-30 2 -34 32z" fill="#2a1a12"/>
+          <path d="M224 241 q8 -62 66 -62 q58 0 66 62z" fill="#e0508f"/>
+          <path d="M282 160 q8 6 16 0" stroke="#7a3b2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <text x="84" y="140" font-family="Outfit,sans-serif" font-weight="800" font-size="34" fill="#fff" stroke="#14102a" stroke-width="6" paint-order="stroke">TOP 5</text>
+          <text x="84" y="176" font-family="Outfit,sans-serif" font-weight="800" font-size="24" fill="#ffd84a" stroke="#14102a" stroke-width="5" paint-order="stroke">ASTUCES</text>
+          <path d="M196 196 l26 10 l-26 10z" fill="#ffd84a"/>
+        </g>
+        <rect x="66" y="70" width="304" height="171" rx="8" fill="none" stroke="#e0508f" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <g fill="#fff" stroke="#e0508f" stroke-width="1.5"><rect x="62" y="66" width="8" height="8"/><rect x="366" y="66" width="8" height="8"/><rect x="62" y="237" width="8" height="8"/><rect x="366" y="237" width="8" height="8"/></g>
+        <rect x="66" y="270" width="304" height="58" rx="10" fill="#1f1f25"/>
+        <g font-family="Inter,sans-serif" font-size="12" fill="#a5a5ae"><text x="82" y="294">Supprimer le fond</text><text x="82" y="314" fill="#e0508f" font-weight="600">≈ 3 s, sur ton PC</text>
+        <rect x="236" y="284" width="118" height="30" rx="8" fill="#e0508f"/><text x="295" y="304" text-anchor="middle" fill="#fff" font-weight="600">Envoyer au montage</text></g>
+      </svg>
+    </div>
+    <div class="txt">
+      <h2>Un Studio Photo intégré pour tes miniatures et tes visuels.</h2>
+      <p class="lead">Clique sur « Photo » en haut à gauche : ton montage reste ouvert en arrière-plan. Crée une miniature, retouche une photo, puis envoie-la directement dans ta timeline.</p>
+      <ul class="check">
+        <li>Calques images, textes, formes, dessin et calques de réglage, avec modes de fusion et styles</li>
+        <li>25 modèles (YouTube, Instagram, Story, Affiche…), 10 collages, 36 éléments et 16 cadres photo</li>
+        <li>Pinceau, gomme, tampon, baguette magique, lasso, dégradé, fluidité et pipette</li>
+        <li>Détourage automatique par IA, mode portrait, nouveau fond en couleur ou en dégradé</li>
+        <li>Export PNG, JPG et PDF à imprimer</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band ai" id="ia">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>L'intelligence artificielle tourne sur ton PC. Pas sur un serveur.</h2>
+      <p class="lead" style="color:#c9c3d6">Tes vidéos ne quittent jamais ton ordinateur. Les modèles sont téléchargés une seule fois (ou déjà livrés avec le logiciel), puis tout fonctionne sans internet.</p>
+    </div>
+    <div class="grid" id="ai"></div>
+  </div>
+</section>
+
+<section class="band" id="v7">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">Version 7</span>
+      <h2>Quoi de neuf dans la V7 ?</h2>
+    </div>
+    <div class="v7">
+      <div class="card">
+        <h3>Montage vidéo</h3>
+        <ul class="check">
+          <li><strong>56 filtres</strong> rangés par catégories : Essentiels, Cinéma, Pellicule, Saisons, Lumière, Couleurs, Noir et blanc, Réseaux</li>
+          <li><strong>38 effets</strong>, dont 25 nouveaux : rebond, battement de cœur, stroboscope, vieux film, vision nocturne, caméra thermique…</li>
+          <li><strong>Calque d'ajustement</strong> : un filtre, un LUT ou un étalonnage sur tout un passage</li>
+          <li><strong>LUT .cube</strong> de pro avec intensité réglable, visible dans l'aperçu</li>
+          <li><strong>Découper par plans</strong> et <strong>couper sur les temps forts</strong> de la musique, automatiquement</li>
+          <li><strong>Remplir le cadre</strong> pour passer du 16:9 au 9:16 en un clic, et montage « slip » avec Alt + glisser</li>
+        </ul>
+        <p style="margin-top:8px">11 effets de voix :</p>
+        <div class="chips" id="voices"></div>
+      </div>
+      <div class="card">
+        <h3>Studio Photo</h3>
+        <ul class="check">
+          <li><strong>Supprimer le fond automatiquement</strong>, sans internet : le modèle ISNet est livré avec le logiciel (environ 3 s par photo)</li>
+          <li>Le détourage est un <strong>masque modifiable</strong> : corriger au pinceau, contracter, adoucir ou élargir les bords</li>
+          <li><strong>Garder le fond seul</strong>, <strong>mode portrait</strong> (fond flouté) et <strong>nouveau fond</strong> en couleur ou en dégradé</li>
+          <li>Outil Sélection : <strong>Sujet (IA)</strong> et <strong>Arrière-plan (IA)</strong> en un clic</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="raccourcis" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Monte plus vite au clavier.</h2>
+      <p class="lead">Les raccourcis que tu connais déjà, et annuler / rétablir sans limite.</p>
+    </div>
+    <div class="keys" id="keys"></div>
+  </div>
+</section>
+
+<section class="band dl" id="telecharger">
+  <div class="wrap box">
+    <svg aria-hidden="true"><use href="#logo"/></svg>
+    <h2>Télécharge OwnMontage gratuitement.</h2>
+    <p class="lead">Version 0.8.0 pour Windows. Un installateur classique, comme n'importe quel logiciel : pas de Node.js, pas de compte.</p>
+    <a class="btn main" href="https://github.com/HugoCuvelier/ownmontage/releases/latest/download/OwnMontage-Setup-0.8.0.exe" style="min-height:56px;font-size:17px;padding:0 28px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+      Télécharger l'installateur
+    </a>
+    <p class="meta">OwnMontage-Setup-0.8.0.exe · environ 300 Mo · <a href="https://github.com/HugoCuvelier/ownmontage/releases/latest/download/OwnMontage-0.8.0-Windows.zip">ou la version portable (.zip, sans installation)</a></p>
+    <div class="req"><span>Windows 10 / 11 (64 bits)</span><span>Carte graphique NVIDIA, Intel ou AMD conseillée pour l'export accéléré</span></div>
+    <div class="steps">
+      <div class="step"><b>1</b><p><strong>Lance l'installateur</strong><br>Double-clique sur OwnMontage-Setup-0.8.0.exe dans tes téléchargements.</p></div>
+      <div class="step"><b>2</b><p><strong>Suis les étapes</strong><br>Choisis le dossier si tu veux, puis « Installer ». Pas besoin d'être administrateur.</p></div>
+      <div class="step"><b>3</b><p><strong>C'est prêt</strong><br>OwnMontage est sur ton Bureau et dans le menu Démarrer. Pour le désinstaller : Paramètres → Applications.</p></div>
+    </div>
+    <p class="note"><strong>En lançant l'installateur</strong>, Windows peut afficher « Windows a protégé votre ordinateur », car le logiciel n'est pas signé. Clique sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" style="font-size:17px"><svg style="width:26px;height:26px"><use href="#logo"/></svg>OwnMontage</a>
+    <span>Construit avec Electron, React, FFmpeg et Whisper.</span>
+    <span>© 2026 OwnMontage</span>
+  </div>
+</footer>
+
+<script>
+{
+  const I = {
+    tl:'<path d="M3 6h18M3 12h18M3 18h18"/><rect x="6" y="4" width="6" height="4" rx="1"/><rect x="10" y="10" width="8" height="4" rx="1"/><rect x="4" y="16" width="10" height="4" rx="1"/>',
+    tr:'<rect x="3" y="5" width="8" height="14" rx="2"/><rect x="13" y="5" width="8" height="14" rx="2"/><path d="M9 12h6"/>',
+    tx:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+    col:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>',
+    kf:'<path d="M12 3l5 9-5 9-5-9z"/>',
+    snd:'<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>',
+    ex:'<path d="M12 3v12M6 9l6-6 6 6M4 21h16"/>',
+    ov:'<rect x="3" y="5" width="14" height="11" rx="2"/><rect x="10" y="10" width="11" height="9" rx="2"/>',
+    tpl:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+    cap:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14h4M13 14h4M7 10h10"/>',
+    cut:'<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 18M8.5 15.5 20 6"/>',
+    mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    beat:'<path d="M3 12h4l2-6 4 12 2-6h6"/>'
+  };
+  const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+  const card = ([k,t,d],p) => `<div class="card"><div class="ico${p?' p':''}">${svg(k)}</div><h3>${t}</h3><p>${d}</p></div>`;
+
+  const feat = [
+    ['tl','Timeline aimantée','Pistes Texte, Principale, Superposition, Effets et Son. Diviser, dupliquer, rogner et réordonner en glissant, avec formes d\'onde et pellicule d\'images.'],
+    ['tr','75 transitions','Fondus, glissements, zoom punch, glitch, tourbillon, formes en cœur ou en losange… durée réglable et « Aléatoire partout ».'],
+    ['tx','Textes et titres animés','90 polices, 50 styles (néon, gaming, cinéma…), 10 titres animés, texte en arc, contour, lueur, dégradé et animations d\'entrée et de sortie.'],
+    ['col','Étalonnage façon DaVinci','Exposition, roues Ombres / Tons moyens / Hautes lumières, courbes Maître et RVB, LUT .cube, avec histogramme, forme d\'onde et vecteurscope.'],
+    ['kf','Images clés et vitesse','Anime le zoom, la position, la rotation, l\'opacité et le volume. Courbes de vitesse Montage, Héros, Balle ou personnalisée, de 0,1× à 10×.'],
+    ['ov','Superpositions et masques','Facecam, logo ou vidéo par-dessus, fond vert, masques cercle, cœur ou étoile, et modes de fusion Écran, Produit, Incrustation…'],
+    ['snd','Audio avancé','Égaliseur 3 bandes, renforcer la voix, normaliser à −16 LUFS, fondus, voix off au micro et 14 effets sonores prêts à l\'emploi.'],
+    ['tpl','10 modèles de projets','Intro YouTube, story TikTok, diaporama, compte à rebours, vlog voyage, gaming, tutoriel… remplace les cartons par tes clips.'],
+    ['ex','Export rapide jusqu\'en 4K','MP4 H.264 ou H.265, MOV ProRes, WebM, GIF, MP3 ou WAV, de 24 à 60 images/s. Accéléré par la carte graphique NVIDIA, Intel ou AMD.']
+  ];
+  const ai = [
+    ['cap','Légendes automatiques','Whisper transcrit ta voix en sous-titres, et un clic applique le même style à toutes les légendes.'],
+    ['ov','Fond supprimé sans fond vert','Retire l\'arrière-plan d\'une caméra image par image. Le résultat est gardé en cache pour être instantané la fois suivante.'],
+    ['mic','Réduction du bruit','Trois niveaux pour nettoyer le micro, avec écoute avant / après pour comparer.'],
+    ['cut','Découpe intelligente','Trouve les changements de plan, supprime les silences et coupe sur les temps forts de la musique.']
+  ];
+  const keys = [
+    ['Lecture / pause','Espace'],['Diviser','S'],['Supprimer','Suppr'],['Dupliquer','Ctrl+D'],
+    ['Annuler / rétablir','Ctrl+Z / Ctrl+Y'],['Ajouter un texte','Ctrl+T'],['Importer','Ctrl+I'],['Exporter','Ctrl+E'],
+    ['Enregistrer','Ctrl+S'],['Image par image','← / →'],['Aimant on / off','N'],['Marqueur','M'],
+    ['Image clé','K'],['Reculer / avancer 1 s','J / L'],['Entrée / sortie','I / O'],['Capture PNG','Ctrl+Maj+S']
+  ];
+  const voices = ['Écureuil','Voix grave','Robot','Monstre','Téléphone','Radio','Mégaphone','Écho','Cathédrale','Sous l\'eau','Chuchotement'];
+
+  document.getElementById('feat').innerHTML = feat.map(f => card(f)).join('');
+  document.getElementById('ai').innerHTML = ai.map(f => card(f, true)).join('');
+  document.getElementById('keys').innerHTML = keys.map(([a,k]) => `<div class="k"><span>${a}</span><span>${k.split(' / ').map(x=>`<kbd>${x}</kbd>`).join(' / ')}</span></div>`).join('');
+  document.getElementById('voices').innerHTML = voices.map(v => `<span>${v}</span>`).join('');
+}
+</script>
+</body>
+</html>
